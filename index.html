@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WClock</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+
+      background: black;
+      color: white;
+
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                   "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+
+      transition: all 0.25s ease;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .clock {
+      font-size: 96px;
+      font-weight: 300;
+      letter-spacing: 2px;
+
+      /* ✅ 关键：等宽数字，防止左右抖动 */
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .date {
+      margin-top: 10px;
+      font-size: 22px;
+      font-weight: 300;
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+
+    body.light {
+      background: white;
+      color: black;
+    }
+  </style>
+</head>
+
+<body onclick="toggleTheme()">
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="date" id="date">0000-00-00 周一</div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+
+      document.getElementById("clock").textContent = `${h}:${m}:${s}`;
+
+      const y = now.getFullYear();
+      const mo = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+
+      const weekZh = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+      const day = now.getDay();
+
+      document.getElementById("date").textContent =
+        `${y}-${mo}-${d} ${weekZh[day]}`;
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
